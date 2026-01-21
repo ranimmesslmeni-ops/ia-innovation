@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>IA Innovation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0f0c29, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #9a50ef;
+}
+
+
+body::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background:
+    linear-gradient(#00f6ff33 1px, transparent 1px),
+    linear-gradient(90deg, #00f6ff33 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: move 20s linear infinite;
+}
+
+@keyframes move {
+  from { transform: translate(0,0); }
+  to { transform: translate(-40px,-40px); }
+}
+
+
+.panel {
+  position: relative;
+  width: 430px;
+  padding: 40px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 40px #00f6ff;
+  border: 1px solid #00ffff;
+  z-index: 1;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+h1 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 12px;
+  color: #141616;
+  margin-bottom: 30px;
+}
+
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: transparent;
+  border: 1px solid #00f6ff;
+  border-radius: 10px;
+  color: #00f6ff;
+  outline: none;
+}
+
+input::placeholder {
+  color: #6ed3d3;
+}
+
+input:focus, select:focus {
+  box-shadow: 0 0 12px #00f6ff;
+}
+
+
+button {
+  width: 100%;
+  margin-top: 30px;
+  padding: 15px;
+  border-radius: 40px;
+  border: none;
+  background: linear-gradient(90deg, #00f6ff, #7a00ff);
+  color: black;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all .3s;
+}
+
+button:hover {
+  box-shadow: 0 0 25px #00f6ff;
+  transform: scale(1.05);
+}
+
+
+.success {
+  margin-top: 20px;
+  text-align: center;
+  color: #00ff99;
+  display: none;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: .4; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+    
+  <h1>🤖 INSCRIPTION IA 🤖 </h1>
+  <h2>L’Intelligence Artificielle au cœur de l’innovation</h2>
+
+
+  <form id="aiForm">
+    <input type="text" placeholder="Nom complet" required>
+    <input type="email" placeholder="Email" required>
+    
+
+    <select required>
+      <option value="">Spécialité</option>
+      <option>Intelligence Artificielle</option>
+      <option>Data Science</option>
+      <option>Robotique</option>
+      <option>Autre</option>
+    </select>
+     <select required>
+      <option>Niveau</option>
+      <option>Étudiant</option>
+      <option>Jeunes entrepreneur</option>
+      <option>Enseignant</option>
+      <option> autre </option>
+    </select>
+
+    <button>Initialiser Inscription </button>
+  </form>
+
+  <div class="success" id="success">
+    ✔ INSCRIPTION VALIDÉE
+  </div>
+</div>
+
+<script>
+document.getElementById("aiForm").addEventListener("submit", e => {
+  e.preventDefault();
+  document.getElementById("success").style.display = "block";
+});
+</script>
+
+</body>
+</html>
